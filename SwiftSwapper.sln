@@ -1,0 +1,49 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.API", "src\SwiftSwapper.API\SwiftSwapper.API.csproj", "{EDBEE4FE-B658-1DED-FE71-0B41CB9A501B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.Core", "src\SwiftSwapper.Core\SwiftSwapper.Core.csproj", "{1D50DFE2-3EAE-0950-8EEF-74D4236823D7}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.Infrastructure", "src\SwiftSwapper.Infrastructure\SwiftSwapper.Infrastructure.csproj", "{B62253F0-EF54-16CF-4EA0-D71C74C6AD98}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.Web", "src\SwiftSwapper.Web\SwiftSwapper.Web.csproj", "{FD629C66-05D0-4E23-657E-8ABC19A51CE1}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.Tests", "tests\SwiftSwapper.Tests\SwiftSwapper.Tests.csproj", "{6BD38547-0257-FA89-3A20-B218F1E0B88A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EDBEE4FE-B658-1DED-FE71-0B41CB9A501B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EDBEE4FE-B658-1DED-FE71-0B41CB9A501B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EDBEE4FE-B658-1DED-FE71-0B41CB9A501B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EDBEE4FE-B658-1DED-FE71-0B41CB9A501B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1D50DFE2-3EAE-0950-8EEF-74D4236823D7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1D50DFE2-3EAE-0950-8EEF-74D4236823D7}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1D50DFE2-3EAE-0950-8EEF-74D4236823D7}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1D50DFE2-3EAE-0950-8EEF-74D4236823D7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B62253F0-EF54-16CF-4EA0-D71C74C6AD98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B62253F0-EF54-16CF-4EA0-D71C74C6AD98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B62253F0-EF54-16CF-4EA0-D71C74C6AD98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B62253F0-EF54-16CF-4EA0-D71C74C6AD98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FD629C66-05D0-4E23-657E-8ABC19A51CE1}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FD629C66-05D0-4E23-657E-8ABC19A51CE1}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FD629C66-05D0-4E23-657E-8ABC19A51CE1}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FD629C66-05D0-4E23-657E-8ABC19A51CE1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6BD38547-0257-FA89-3A20-B218F1E0B88A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6BD38547-0257-FA89-3A20-B218F1E0B88A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6BD38547-0257-FA89-3A20-B218F1E0B88A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6BD38547-0257-FA89-3A20-B218F1E0B88A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {F34540D1-297C-41A4-A47F-8789AACD5CC1}
+	EndGlobalSection
+EndGlobal

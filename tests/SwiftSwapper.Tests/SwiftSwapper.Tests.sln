@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SwiftSwapper.Tests", "SwiftSwapper.Tests.csproj", "{1381734B-9A6B-4E26-B0CB-0DA4D56BEF3A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{1381734B-9A6B-4E26-B0CB-0DA4D56BEF3A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1381734B-9A6B-4E26-B0CB-0DA4D56BEF3A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1381734B-9A6B-4E26-B0CB-0DA4D56BEF3A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1381734B-9A6B-4E26-B0CB-0DA4D56BEF3A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {1ED8032B-73D6-45B5-B9A3-2EE7B4F2638B}
+	EndGlobalSection
+EndGlobal
