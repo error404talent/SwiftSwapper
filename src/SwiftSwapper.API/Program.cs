@@ -29,4 +29,24 @@ app.UseAuthorization();
 
 app.MapControllers();
 
+
+
+
+
+
+
+/*app.MapGet("/db-check", async (ApplicationDbContext db) =>
+{
+    var connected = await db.Database.CanConnectAsync();
+
+    return connected
+        ? Results.Ok("Successfully connected to SwiftSwapper_Dev!")
+        : Results.Problem("Database connection failed.");
+});
+*/
+
+
+
+
+
 app.Run();
