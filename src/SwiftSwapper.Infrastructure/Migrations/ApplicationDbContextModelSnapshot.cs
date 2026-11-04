@@ -260,6 +260,22 @@ namespace SwiftSwapper.Infrastructure.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Currencies");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "BWP",
+                            IsActive = true,
+                            Name = "Botswana Pula",
+                            Symbol = "P"
+                        },
+                        new
+                        {
+                            Code = "RUB",
+                            IsActive = true,
+                            Name = "Russian Ruble",
+                            Symbol = "₽"
+                        });
                 });
 
             modelBuilder.Entity("SwiftSwapper.Core.Entities.ExchangeOrder", b =>
@@ -419,6 +435,18 @@ namespace SwiftSwapper.Infrastructure.Migrations
 
                             t.HasCheckConstraint("CK_ExchangeRates_Rate_Positive", "[Rate] > 0");
                         });
+
+                    b.HasData(
+                        new
+                        {
+                            RateRecordId = 1,
+                            CurrencyPair = "BWPRUB",
+                            FromCurrency = "BWP",
+                            IsActive = true,
+                            Rate = 5.02m,
+                            ToCurrency = "RUB",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
                 });
 
             modelBuilder.Entity("SwiftSwapper.Core.Entities.IdentityVerification", b =>
@@ -501,6 +529,22 @@ namespace SwiftSwapper.Infrastructure.Migrations
                     b.ToTable("Liquidity", t =>
                         {
                             t.HasCheckConstraint("CK_Liquidity_Balance_NonNegative", "[AvailableBalance] >= 0");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            LiquidityId = 1,
+                            AvailableBalance = 0m,
+                            Currency = "BWP",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            LiquidityId = 2,
+                            AvailableBalance = 0m,
+                            Currency = "RUB",
+                            UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 

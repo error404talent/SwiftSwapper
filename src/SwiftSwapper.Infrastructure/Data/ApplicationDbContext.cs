@@ -72,6 +72,55 @@ namespace SwiftSwapper.Infrastructure.Data
             modelBuilder.Entity<Currency>()
                 .HasKey(c => c.Code);
 
+
+            modelBuilder.Entity<Currency>().HasData(
+    new Currency
+    {
+        Code = "BWP",
+        Name = "Botswana Pula",
+        Symbol = "P",
+        IsActive = true
+    },
+    new Currency
+    {
+        Code = "RUB",
+        Name = "Russian Ruble",
+        Symbol = "₽",
+        IsActive = true
+    }
+);
+
+            modelBuilder.Entity<ExchangeRate>().HasData(
+    new ExchangeRate
+    {
+        RateRecordId = 1,
+        CurrencyPair = "BWPRUB",
+        FromCurrency = "BWP",
+        ToCurrency = "RUB",
+        Rate = 5.02m,
+        UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc),
+        UpdatedBy = null,
+        IsActive = true
+    }
+);
+
+            modelBuilder.Entity<Liquidity>().HasData(
+    new Liquidity
+    {
+        LiquidityId = 1,
+        Currency = "BWP",
+        AvailableBalance = 0m,
+        UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+    },
+    new Liquidity
+    {
+        LiquidityId = 2,
+        Currency = "RUB",
+        AvailableBalance = 0m,
+        UpdatedAt = new DateTime(2026, 1, 1, 0, 0, 0, DateTimeKind.Utc)
+    }
+);
+
             // Currency relationships
 
             modelBuilder.Entity<Liquidity>()
