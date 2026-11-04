@@ -6,7 +6,7 @@
 
         public int LiquidityId { get; set; }
 
-        public int? OrderId { get; set; }
+        public int? OrderKey  { get; set; }
 
         public string TransactionType { get; set; } = string.Empty;
 
