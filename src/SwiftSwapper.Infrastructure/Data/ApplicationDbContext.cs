@@ -1,9 +1,11 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using SwiftSwapper.Infrastructure.Identity;
+using Microsoft.EntityFrameworkCore;
 using SwiftSwapper.Core.Entities;
 
 namespace SwiftSwapper.Infrastructure.Data
 {
-    public class ApplicationDbContext : DbContext
+    public class ApplicationDbContext : IdentityDbContext<ApplicationUser>
     {
         public ApplicationDbContext(
             DbContextOptions<ApplicationDbContext> options)
@@ -11,7 +13,7 @@ namespace SwiftSwapper.Infrastructure.Data
         {
         }
 
-
+        public DbSet<UserProfile> UserProfiles { get; set; }
 
         // Supporting currency table
         public DbSet<Currency> Currencies { get; set; }
@@ -48,6 +50,23 @@ namespace SwiftSwapper.Infrastructure.Data
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             base.OnModelCreating(modelBuilder);
+
+            // User profile linked to ASP.NET Core Identity
+            modelBuilder.Entity<UserProfile>()
+                .ToTable("Users");
+
+            modelBuilder.Entity<UserProfile>()
+                .HasKey(u => u.UserKey);
+
+            modelBuilder.Entity<UserProfile>()
+                .HasOne<ApplicationUser>()
+                .WithOne()
+                .HasForeignKey<UserProfile>(u => u.UserKey)
+                .OnDelete(DeleteBehavior.Cascade);
+
+            modelBuilder.Entity<UserProfile>()
+                .HasIndex(u => u.PublicUserId)
+                .IsUnique();
 
             // Currency
             modelBuilder.Entity<Currency>()
