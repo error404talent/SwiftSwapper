@@ -16,6 +16,10 @@ builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
+
+
+
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
@@ -33,9 +37,9 @@ app.MapControllers();
 
 
 
+/*
 
-
-/*app.MapGet("/db-check", async (ApplicationDbContext db) =>
+app.MapGet("/db-check", async (ApplicationDbContext db) =>
 {
     var connected = await db.Database.CanConnectAsync();
 
@@ -43,8 +47,8 @@ app.MapControllers();
         ? Results.Ok("Successfully connected to SwiftSwapper_Dev!")
         : Results.Problem("Database connection failed.");
 });
-*/
 
+*/
 
 
 
