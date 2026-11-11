@@ -28,7 +28,10 @@ builder.Services.AddScoped<SwiftSwapper.Web.Services.Auth.AuthSession>();
 
 builder.Services.AddHttpClient("SwiftSwapperAPI", client =>
 {
-    client.BaseAddress = new Uri("https://localhost:7290/");
+    var apiBaseUrl = builder.Configuration["ApiBaseUrl"]
+        ?? "https://localhost:7290/";
+
+    client.BaseAddress = new Uri(apiBaseUrl);
 });
 
 // Add services to the container.
