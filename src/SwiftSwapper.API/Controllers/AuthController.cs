@@ -8,6 +8,7 @@ using SwiftSwapper.Core.Entities;
 using SwiftSwapper.Infrastructure.Data;
 using SwiftSwapper.Infrastructure.Identity;
 using System.Security.Cryptography;
+using Microsoft.AspNetCore.Authorization;
 
 using System.Globalization;
 
@@ -138,6 +139,13 @@ namespace SwiftSwapper.API.Controllers
                     request.Password,
                     lockoutOnFailure: true);
 
+            if (result.IsLockedOut)
+            {
+                return StatusCode(
+                    StatusCodes.Status423Locked,
+                    "Your account is temporarily locked. Please try again in 15 minutes.");
+            }
+
             if (!result.Succeeded)
             {
                 return Unauthorized("Invalid email or password.");
@@ -177,5 +185,56 @@ namespace SwiftSwapper.API.Controllers
 
             return publicId;
         }
+
+
+
+
+        //[Authorize]
+        //[HttpGet("test-protected")]
+        //public IActionResult TestProtected()
+        //{
+        //    return Ok(new
+        //    {
+        //        Message = "You have successfully accessed a protected endpoint.",
+        //        UserId = User.FindFirst(
+        //            System.Security.Claims.ClaimTypes.NameIdentifier)?.Value
+        //    });
+        //}
+
+        [Authorize]
+        [HttpGet("me")]
+        public async Task<IActionResult> GetMyProfile()
+        {
+            var userId = User.FindFirst(
+                System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return Unauthorized();
+            }
+
+            var profile = await _db.UserProfiles
+                .FirstOrDefaultAsync(p => p.UserKey == userId);
+
+            if (profile == null)
+            {
+                return NotFound("Customer profile not found.");
+            }
+
+            var user = await _userManager.FindByIdAsync(userId);
+
+            return Ok(new
+            {
+                Email = user?.Email,
+                profile.PublicUserId,
+                profile.FirstName,
+                profile.Surname,
+                profile.Nationality,
+                profile.DailyLimitBWP,
+                profile.AccountStatus,
+                profile.RegistrationDate
+            });
+        }
     }
+
 }

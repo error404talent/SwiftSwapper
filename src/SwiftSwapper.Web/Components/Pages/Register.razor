@@ -1,8 +1,274 @@
 ﻿@page "/register"
 
+@using System.Text.RegularExpressions
+
+@using System.Net.Http.Json
+@inject IHttpClientFactory HttpClientFactory
+
+@using System.Globalization
+
 <PageTitle>Register | SwiftSwapper</PageTitle>
 
 <div class="container mt-5">
     <h2>Create your SwiftSwapper account</h2>
     <p>Register to start exchanging currencies.</p>
+
+    <EditForm Model="@registerModel" OnValidSubmit="RegisterUser">
+        <DataAnnotationsValidator />
+        <ValidationSummary />
+
+        <div class="mb-3">
+            <label>First name</label>
+            <InputText class="form-control" @bind-Value="registerModel.FirstName" @onblur="() => firstNameTouched = true" />
+
+            <small class="@(HasFirstName ? "text-success" : "text-danger")">
+                @if (!string.IsNullOrWhiteSpace(registerModel.FirstName))
+                {
+                    <small class="@(HasFirstName ? "text-success" : firstNameTouched ? "text-danger" : "text-secondary")">
+                        @(HasFirstName ? "✓ Valid first name" : firstNameTouched ? "✗ Enter a valid first name" : "○ Enter a valid first name")
+                    </small>
+                }
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label>Surname</label>
+            <InputText class="form-control" @bind-Value="registerModel.Surname" @onblur="() => surnameTouched = true" />
+
+            <small class="@(HasSurname ? "text-success" : "text-danger")">
+                @if (!string.IsNullOrWhiteSpace(registerModel.Surname))
+                {
+                    <small class="@(HasSurname ? "text-success" : surnameTouched ? "text-danger" : "text-secondary")">
+                        @(HasSurname ? "✓ Valid surname" : surnameTouched ? "✗ Enter a valid surname" : "○ Enter a valid surname")
+                    </small>
+                }
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email"
+                   class="form-control"
+                   value="@registerModel.Email"
+                   @oninput="HandleEmailInput"
+                   @onblur="() => emailTouched = true" />
+
+            <small class="@(IsEmailValid ? "text-success" : "text-danger")">
+                @if (!string.IsNullOrWhiteSpace(registerModel.Email))
+                {
+                    <small class="@(IsEmailValid ? "text-success" : emailTouched ? "text-danger" : "text-secondary")">
+                        @(IsEmailValid ? "✓ Valid email address" : emailTouched ? "✗ Enter a valid email address (e.g. user@example.com)" : "○ Enter a valid email address")
+                    </small>
+                }
+            </small>
+        </div>
+
+        <div class="mb-3">
+            <label>Password</label>
+
+            <input type="password"
+                   class="form-control"
+                   value="@registerModel.Password"
+                   @oninput="HandlePasswordInput"
+                   @onblur="() => passwordTouched = true" />
+
+            @if (!string.IsNullOrEmpty(registerModel.Password))
+            {
+                <div class="mt-2">
+                    <strong>Your password must contain:</strong>
+
+                    <div class="@(HasMinimumLength ? "text-success" : passwordTouched ? "text-danger" : "text-secondary")">
+                        @(HasMinimumLength ? "✓" : passwordTouched ? "✗" : "○") At least 8 characters
+                    </div>
+
+                    <div class="@(HasLowercase ? "text-success" : passwordTouched ? "text-danger" : "text-secondary")">
+                        @(HasLowercase ? "✓" : passwordTouched ? "✗" : "○") Lowercase letters (a-z)
+                    </div>
+
+                    <div class="@(HasUppercase ? "text-success" : passwordTouched ? "text-danger" : "text-secondary")">
+                        @(HasUppercase ? "✓" : passwordTouched ? "✗" : "○") Uppercase letters (A-Z)
+                    </div>
+
+                    <div class="@(HasDigit ? "text-success" : passwordTouched ? "text-danger" : "text-secondary")">
+                        @(HasDigit ? "✓" : passwordTouched ? "✗" : "○") Numbers (0-9)
+                    </div>
+
+                    <div class="@(HasSpecialCharacter ? "text-success" : passwordTouched ? "text-danger" : "text-secondary")">
+                        @(HasSpecialCharacter ? "✓" : passwordTouched ? "✗" : "○") Special characters (e.g. !@@#$%^&*)
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="mb-3">
+            <label>Nationality</label>
+
+            <InputSelect class="form-select"
+                         @bind-Value="registerModel.Nationality"
+                         @onblur="() => nationalityTouched = true">
+                <option value="">Select your country</option>
+                @foreach (var country in Countries)
+                {
+                    <option value="@country.TwoLetterISORegionName">
+                        @country.EnglishName
+                    </option>
+                }
+            </InputSelect>
+
+            <small class="@(IsNationalityValid ? "text-success" : "text-danger")">
+                @if (nationalityTouched || IsNationalityValid)
+                {
+                    <small class="@(IsNationalityValid ? "text-success" : "text-danger")">
+                        @(IsNationalityValid ? "✓ Country selected" : "✗ Please select your nationality")
+                    </small>
+                }
+            </small>
+        </div>
+
+        <button type="submit"
+                class="btn @(CanRegister && !isRegistering ? "btn-primary" : "btn-secondary")"
+                disabled="@(!CanRegister || isRegistering)">
+            @(isRegistering ? "Creating account..." : "Create account")
+        </button>
+
+        @if (!CanRegister)
+        {
+            <small class="text-secondary d-block mt-2">
+                Please complete all required fields to create your account.
+            </small>
+        }
+    </EditForm>
+
+    @if (!string.IsNullOrWhiteSpace(registrationMessage))
+    {
+        <div class="alert alert-info mt-3">
+            @registrationMessage
+        </div>
+    }
 </div>
+
+
+@code {
+    private RegisterModel registerModel = new();
+
+    private string registrationMessage = string.Empty;
+
+    private List<RegionInfo> Countries = CultureInfo
+    .GetCultures(CultureTypes.SpecificCultures)
+    .Select(culture => new RegionInfo(culture.Name))
+    .GroupBy(region => region.TwoLetterISORegionName)
+    .Select(group => group.First())
+    .OrderBy(region => region.EnglishName)
+    .ToList();
+
+    private bool HasFirstName =>
+    Regex.IsMatch(registerModel.FirstName.Trim(),
+        @"^[\p{L}]+(?:[ '\-][\p{L}]+)*$");
+
+    private bool HasSurname =>
+        Regex.IsMatch(registerModel.Surname.Trim(),
+            @"^[\p{L}]+(?:[ '\-][\p{L}]+)*$");
+
+    private bool IsEmailValid =>
+        Regex.IsMatch(registerModel.Email.Trim(),
+            @"^[^@\s]+@[^@\s]+\.[^@\s]+$");
+
+    private bool HasMinimumLength =>
+        registerModel.Password.Length >= 8;
+
+    private bool HasUppercase =>
+        registerModel.Password.Any(char.IsUpper);
+
+    private bool HasLowercase =>
+        registerModel.Password.Any(char.IsLower);
+
+    private bool HasDigit =>
+        registerModel.Password.Any(char.IsDigit);
+
+    private bool HasSpecialCharacter =>
+        registerModel.Password.Any(c => !char.IsLetterOrDigit(c));
+
+    private bool IsPasswordValid =>
+        HasMinimumLength &&
+        HasUppercase &&
+        HasLowercase &&
+        HasDigit &&
+        HasSpecialCharacter;
+
+    private bool IsNationalityValid =>
+        Countries.Any(c =>
+            c.TwoLetterISORegionName == registerModel.Nationality);
+
+    private bool CanRegister =>
+        HasFirstName &&
+        HasSurname &&
+        IsEmailValid &&
+        IsPasswordValid &&
+        IsNationalityValid;
+
+    private class RegisterModel
+    {
+        public string FirstName { get; set; } = string.Empty;
+        public string Surname { get; set; } = string.Empty;
+        public string Email { get; set; } = string.Empty;
+        public string Password { get; set; } = string.Empty;
+        public string Nationality { get; set; } = string.Empty;
+    }
+
+    private async Task RegisterUser()
+    {
+        registrationMessage = string.Empty;
+        isRegistering = true;
+
+        try
+        {
+            var client = HttpClientFactory.CreateClient("SwiftSwapperAPI");
+
+            var response = await client.PostAsJsonAsync(
+                "api/auth/register",
+                registerModel
+            );
+
+            if (response.IsSuccessStatusCode)
+            {
+                registrationMessage = "Your account has been created successfully!";
+            }
+            else
+            {
+                var error = await response.Content.ReadAsStringAsync();
+                registrationMessage = $"Registration failed: {error}";
+            }
+        }
+        catch (HttpRequestException)
+        {
+            registrationMessage = "Could not connect to the server. Please try again.";
+        }
+        finally
+        {
+            isRegistering = false;
+        }
+    }
+
+    private void HandleEmailInput(ChangeEventArgs e)
+    {
+        registerModel.Email = e.Value?.ToString() ?? string.Empty;
+    }
+
+    private void HandlePasswordInput(ChangeEventArgs e)
+    {
+        registerModel.Password = e.Value?.ToString() ?? string.Empty;
+    }
+
+    private bool passwordTouched = false;
+    private bool firstNameTouched = false;
+    private bool surnameTouched = false;
+    private bool emailTouched = false;
+    private bool nationalityTouched = false;
+
+
+    private bool isRegistering = false;
+
+}
+
+
+   
