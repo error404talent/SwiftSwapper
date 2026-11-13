@@ -16,7 +16,7 @@ namespace SwiftSwapper.API.Services.Auth
         }
 
         public (string Token, DateTime ExpiresAt) GenerateToken(
-            ApplicationUser user)
+            ApplicationUser user, IEnumerable<string> roles)
         {
             var key = Convert.FromBase64String(
                 _configuration["Jwt:Key"]!);
@@ -36,6 +36,9 @@ namespace SwiftSwapper.API.Services.Auth
                 new Claim(ClaimTypes.Email, user.Email ?? string.Empty),
                 new Claim(ClaimTypes.Name, user.UserName ?? string.Empty)
             };
+
+            claims.AddRange(roles.Select(role =>
+              new Claim(ClaimTypes.Role, role)));
 
             var token = new JwtSecurityToken(
                 issuer: _configuration["Jwt:Issuer"],

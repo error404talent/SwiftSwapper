@@ -84,6 +84,13 @@ namespace SwiftSwapper.API.Controllers
                 return BadRequest(result.Errors);
             }
 
+            var roleResult = await _userManager.AddToRoleAsync(user, "Customer");
+
+            if (!roleResult.Succeeded)
+            {
+                return BadRequest(roleResult.Errors);
+            }
+
             var profile = new UserProfile
             {
                 UserKey = user.Id,
@@ -110,7 +117,8 @@ namespace SwiftSwapper.API.Controllers
             await _db.SaveChangesAsync();
             await transaction.CommitAsync();
 
-            var tokenResult = _jwtTokenService.GenerateToken(user);
+            var roles = await _userManager.GetRolesAsync(user);
+            var tokenResult = _jwtTokenService.GenerateToken(user,roles);
 
             return Ok(new AuthResponse
             {
@@ -159,7 +167,8 @@ namespace SwiftSwapper.API.Controllers
                 return Unauthorized("Customer profile not found.");
             }
 
-            var tokenResult = _jwtTokenService.GenerateToken(user);
+            var roles = await _userManager.GetRolesAsync(user);
+            var tokenResult = _jwtTokenService.GenerateToken(user,roles);
 
             return Ok(new AuthResponse
             {
