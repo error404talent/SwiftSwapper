@@ -4,11 +4,11 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using SwiftSwapper.API.DTOs;
 using SwiftSwapper.API.DTOs.Admin;
+using SwiftSwapper.Core.Entities;
+using SwiftSwapper.Core.Interfaces;
 using SwiftSwapper.Infrastructure.Data;
 using SwiftSwapper.Infrastructure.Identity;
 using System.Security.Claims;
-
-using SwiftSwapper.Core.Interfaces;
 
 
 namespace SwiftSwapper.API.Controllers
@@ -640,6 +640,143 @@ namespace SwiftSwapper.API.Controllers
             {
                 return BadRequest(ex.Message);
             }
+        }
+
+        [HttpGet("payment-proofs")]
+        public async Task<IActionResult> GetPaymentProofs(
+    [FromQuery] string status = "Pending")
+        {
+            var proofs = await (
+                from proof in _context.PaymentProofs.AsNoTracking()
+                join order in _context.Orders.AsNoTracking()
+                    on proof.OrderKey equals order.OrderKey
+                join file in _context.StoredFiles.AsNoTracking()
+                    on proof.StoredFileId equals (int?)file.StoredFileId
+                where proof.ReviewStatus == status && !file.IsDeleted
+                orderby proof.SubmittedAt
+                select new
+                {
+                    proof.ProofId,
+                    order.PublicOrderId,
+                    order.UserKey,
+                    proof.TransactionReference,
+                    proof.SubmittedAt,
+                    proof.ReviewStatus,
+                    file.OriginalFileName,
+                    file.FileType,
+                    file.FileSize
+                }
+            ).ToListAsync();
+
+            return Ok(proofs);
+        }
+
+        [HttpGet("payment-proofs/{proofId}/file")]
+        public async Task<IActionResult> GetPaymentProofFile(
+    int proofId,
+    [FromServices] IFileStorageService fileStorage)
+        {
+            var proof = await _context.PaymentProofs
+                .AsNoTracking()
+                .FirstOrDefaultAsync(p => p.ProofId == proofId);
+
+            if (proof == null || proof.StoredFileId == null)
+                return NotFound("Payment proof not found.");
+
+            var file = await _context.StoredFiles
+                .AsNoTracking()
+                .FirstOrDefaultAsync(f =>
+                    f.StoredFileId == proof.StoredFileId && !f.IsDeleted);
+
+            if (file == null)
+                return NotFound("Stored file not found.");
+
+            var stream = await fileStorage.GetFileAsync(file.StorageReference);
+
+            var contentType = file.FileType.ToLowerInvariant() switch
+            {
+                ".jpg" or ".jpeg" => "image/jpeg",
+                ".png" => "image/png",
+                ".pdf" => "application/pdf",
+                _ => "application/octet-stream"
+            };
+
+            return File(stream, contentType, file.OriginalFileName);
+        }
+        [HttpPut("payment-proofs/{proofId}/review")]
+        public async Task<IActionResult> ReviewPaymentProof(
+            int proofId,
+            ReviewPaymentProofRequest request)
+        {
+            var status = request.Status.Trim();
+
+            if (status != "Approved" && status != "Rejected")
+                return BadRequest("Status must be Approved or Rejected.");
+
+            if (status == "Rejected" &&
+                string.IsNullOrWhiteSpace(request.RejectionReason))
+            {
+                return BadRequest("A rejection reason is required.");
+            }
+
+            var proof = await _context.PaymentProofs
+                .FirstOrDefaultAsync(p => p.ProofId == proofId);
+
+            if (proof == null)
+                return NotFound("Payment proof not found.");
+
+            if (proof.ReviewStatus != "Pending")
+                return BadRequest("Only pending payment proofs can be reviewed.");
+
+            var order = await _context.Orders
+                .FirstOrDefaultAsync(o => o.OrderKey == proof.OrderKey);
+
+            if (order == null)
+                return NotFound("Associated order not found.");
+
+            if (status == "Approved" && order.Status != "Pending")
+                return BadRequest("Only pending orders can be moved to Processing.");
+
+            var adminId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+            var now = DateTime.UtcNow;
+
+            await using var transaction =
+                await _context.Database.BeginTransactionAsync();
+
+            proof.ReviewStatus = status;
+            proof.ReviewedBy = adminId;
+            proof.ReviewedAt = now;
+            proof.RejectionReason = status == "Rejected"
+                ? request.RejectionReason!.Trim()
+                : null;
+
+            if (status == "Approved")
+            {
+                _context.OrderStatusHistory.Add(new OrderStatusHistory
+                {
+                    OrderKey = order.OrderKey,
+                    PreviousStatus = order.Status,
+                    NewStatus = "Processing",
+                    ChangedAt = now,
+                    ChangedBy = adminId,
+                    Reason = "Payment proof approved."
+                });
+
+                order.Status = "Processing";
+            }
+
+            await _context.SaveChangesAsync();
+            await transaction.CommitAsync();
+
+            return Ok(new
+            {
+                message = $"Payment proof {status.ToLowerInvariant()} successfully.",
+                proof.ProofId,
+                proof.ReviewStatus,
+                proof.ReviewedAt,
+                order.PublicOrderId,
+                order.Status
+            });
         }
 
     }

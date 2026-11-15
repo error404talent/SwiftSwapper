@@ -39,6 +39,12 @@ builder.Services
     .AddSignInManager()
     .AddDefaultTokenProviders();
 
+builder.Services.AddSingleton<IFileStorageService>(_ =>
+    new LocalFileStorageService(
+        Path.Combine(
+            builder.Environment.ContentRootPath,
+            "App_Data",
+            "PaymentProofs")));
 
 builder.Services
     .AddAuthentication(options =>
@@ -107,6 +113,7 @@ builder.Services.AddScoped<JwtTokenService>();
 builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ICommissionRateService, CommissionRateService>();
 builder.Services.AddScoped<ILiquidityService, LiquidityService>();
+builder.Services.AddScoped<IPaymentProofService, PaymentProofService>();
 
 // Add services to the container.
 
