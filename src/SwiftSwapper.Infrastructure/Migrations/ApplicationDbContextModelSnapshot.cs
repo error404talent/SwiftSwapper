@@ -425,6 +425,10 @@ namespace SwiftSwapper.Infrastructure.Migrations
 
                     b.HasKey("RateRecordId");
 
+                    b.HasIndex("CurrencyPair")
+                        .IsUnique()
+                        .HasFilter("[IsActive] = 1");
+
                     b.HasIndex("FromCurrency");
 
                     b.HasIndex("ToCurrency");

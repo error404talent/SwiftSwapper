@@ -467,6 +467,12 @@ namespace SwiftSwapper.Infrastructure.Data
                 .IsUnique()
                 .HasFilter("[IsActive] = 1");
 
+            // One active exchange rate per currency pair
+            modelBuilder.Entity<ExchangeRate>()
+                .HasIndex(r => r.CurrencyPair)
+                .IsUnique()
+                .HasFilter("[IsActive] = 1");
+
             // Order field lengths
 
             modelBuilder.Entity<ExchangeOrder>()

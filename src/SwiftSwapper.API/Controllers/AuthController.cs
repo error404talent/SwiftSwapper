@@ -167,6 +167,13 @@ namespace SwiftSwapper.API.Controllers
                 return Unauthorized("Customer profile not found.");
             }
 
+            if (profile.AccountStatus != "Active")
+            {
+                return StatusCode(
+                    StatusCodes.Status403Forbidden,
+                    "Your account is suspended. Please contact support.");
+            }
+
             var roles = await _userManager.GetRolesAsync(user);
             var tokenResult = _jwtTokenService.GenerateToken(user,roles);
 

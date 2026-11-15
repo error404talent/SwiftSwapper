@@ -6,7 +6,10 @@ using SwiftSwapper.API.Services.Auth;
 using SwiftSwapper.Infrastructure.Data;
 using SwiftSwapper.Infrastructure.Identity;
 using System.Text;
+using System.Security.Claims;
 
+using SwiftSwapper.Core.Interfaces;
+using SwiftSwapper.Infrastructure.Services;
 
 
 var builder = WebApplication.CreateBuilder(args);
@@ -65,11 +68,45 @@ builder.Services
 
             ClockSkew = TimeSpan.FromMinutes(1)
         };
+
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = async context =>
+            {
+                // Only check customer accounts; admins are unaffected.
+                if (context.Principal?.IsInRole("Customer") != true)
+                    return;
+
+                var userKey = context.Principal
+                    .FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+                if (string.IsNullOrEmpty(userKey))
+                {
+                    context.Fail("Invalid user identity.");
+                    return;
+                }
+
+                var db = context.HttpContext.RequestServices
+                    .GetRequiredService<ApplicationDbContext>();
+
+                var profile = await db.UserProfiles
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.UserKey == userKey);
+
+                if (profile == null || profile.AccountStatus != "Active")
+                {
+                    context.Fail("Your account is suspended or inactive.");
+                }
+            }
+        };
     });
 
 builder.Services.AddAuthorization();
 
 builder.Services.AddScoped<JwtTokenService>();
+builder.Services.AddScoped<IOrderService, OrderService>();
+builder.Services.AddScoped<ICommissionRateService, CommissionRateService>();
+builder.Services.AddScoped<ILiquidityService, LiquidityService>();
 
 // Add services to the container.
 
