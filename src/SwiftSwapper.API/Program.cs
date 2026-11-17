@@ -114,6 +114,7 @@ builder.Services.AddScoped<IOrderService, OrderService>();
 builder.Services.AddScoped<ICommissionRateService, CommissionRateService>();
 builder.Services.AddScoped<ILiquidityService, LiquidityService>();
 builder.Services.AddScoped<IPaymentProofService, PaymentProofService>();
+builder.Services.AddScoped<INotificationService, NotificationService>();
 
 // Add services to the container.
 

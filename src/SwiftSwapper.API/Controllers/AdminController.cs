@@ -20,17 +20,20 @@ namespace SwiftSwapper.API.Controllers
     {
         private readonly ApplicationDbContext _context;
         private readonly UserManager<ApplicationUser> _userManager;
+        private readonly INotificationService _notificationService;
 
         public AdminController(
             ApplicationDbContext context,
             UserManager<ApplicationUser> userManager,
             ICommissionRateService commissionRateService,
-            ILiquidityService liquidityService)
+            ILiquidityService liquidityService,
+             INotificationService notificationService)
         {
             _context = context;
             _userManager = userManager;
             _commissionRateService = commissionRateService;
                 _liquidityService = liquidityService;
+            _notificationService = notificationService;
         }
 
         private readonly ICommissionRateService _commissionRateService;
@@ -202,6 +205,11 @@ namespace SwiftSwapper.API.Controllers
             _context.OrderStatusHistory.Add(history);
 
             await _context.SaveChangesAsync();
+
+            await _notificationService.CreateNotificationAsync(
+                  order.UserKey,
+                 "OrderStatusChanged",
+                  $"Your order {order.PublicOrderId} status has changed from {previousStatus} to {order.Status}.");
 
             return Ok(new
             {
@@ -767,6 +775,21 @@ namespace SwiftSwapper.API.Controllers
 
             await _context.SaveChangesAsync();
             await transaction.CommitAsync();
+
+            if (status == "Approved")
+            {
+                await _notificationService.CreateNotificationAsync(
+                    order.UserKey,
+                    "PaymentProofApproved",
+                    $"Your payment proof for order {order.PublicOrderId} has been approved. Your order is now being processed.");
+            }
+            else
+            {
+                await _notificationService.CreateNotificationAsync(
+                    order.UserKey,
+                    "PaymentProofRejected",
+                    $"Your payment proof for order {order.PublicOrderId} was rejected. Reason: {proof.RejectionReason}");
+            }
 
             return Ok(new
             {
