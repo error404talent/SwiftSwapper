@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Вход в личный кабинет онлайн-школы EduSpace.">
+    <title>Вход | EduSpace</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__container">
+        <a href="index.html" class="header__logo">
+            <span class="header__logo-icon">E</span>
+            <span>EduSpace</span>
+        </a>
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="courses.html" class="nav__link">Курсы</a></li>
+                <li><a href="about.html" class="nav__link">О школе</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <a href="login.html" class="button button--secondary">Войти</a>
+            <a href="register.html" class="button button--primary">Регистрация</a>
+        </div>
+
+        <button class="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main class="auth-page section">
+    <div class="container auth-page__container">
+
+        <div class="auth-card">
+            <div class="auth-card__header">
+                <span class="section-label">С ВОЗВРАЩЕНИЕМ</span>
+                <h1>Войти в EduSpace</h1>
+                <p>Введите свои данные для доступа к личному кабинету.</p>
+            </div>
+
+            <form id="login-form" class="auth-form">
+
+                <div class="auth-form__group">
+                    <label for="login-email">Электронная почта</label>
+                    <input
+                        type="email"
+                        id="login-email"
+                        name="email"
+                        placeholder="example@mail.com"
+                        required>
+                </div>
+
+                <div class="auth-form__group">
+                    <label for="login-password">Пароль</label>
+                    <input
+                        type="password"
+                        id="login-password"
+                        name="password"
+                        placeholder="Введите пароль"
+                        minlength="8"
+                        required>
+                </div>
+
+                <button type="submit" class="button button--primary">
+                    Войти
+                </button>
+
+                <p class="auth-form__status" id="login-status" aria-live="polite"></p>
+            </form>
+
+            <div class="auth-card__footer">
+                <p>Ещё нет аккаунта?</p>
+                <a href="register.html">Зарегистрироваться</a>
+            </div>
+        </div>
+
+        <div class="auth-page__aside">
+            <span class="section-label">EDUSPACE</span>
+            <h2>Ваше обучение начинается здесь</h2>
+            <p>
+                Вернитесь к изучению любимых направлений,
+                развивайте навыки и открывайте новые возможности.
+            </p>
+            <a href="courses.html" class="button button--secondary">
+                Посмотреть курсы
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__content">
+        <div class="footer__brand">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">E</span>
+                <span>EduSpace</span>
+            </a>
+            <p>Открываем новые возможности через образование.</p>
+        </div>
+
+      <div class="footer__links">
+    <a href="index.html">Главная</a>
+    <a href="courses.html">Курсы</a>
+    <a href="about.html">О школе</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="login.html">Войти</a>
+    <a href="register.html">Регистрация</a>
+</div>
+    </div>
+
+    <div class="container footer__bottom">
+        <p>© 2026 EduSpace. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="js/burger.js"></script>
+<script src="js/forms.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Создайте аккаунт в онлайн-школе EduSpace.">
+    <title>Регистрация | EduSpace</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header__container">
+        <a href="index.html" class="header__logo">
+            <span class="header__logo-icon">E</span>
+            <span>EduSpace</span>
+        </a>
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="courses.html" class="nav__link">Курсы</a></li>
+                <li><a href="about.html" class="nav__link">О школе</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <a href="login.html" class="button button--secondary">Войти</a>
+            <a href="register.html" class="button button--primary">Регистрация</a>
+        </div>
+
+        <button class="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+<main class="auth-page section">
+    <div class="container auth-page__container">
+
+        <div class="auth-card">
+            <div class="auth-card__header">
+                <span class="section-label">ПРИСОЕДИНЯЙТЕСЬ К НАМ</span>
+                <h1>Создать аккаунт</h1>
+                <p>Зарегистрируйтесь, чтобы начать своё обучение в EduSpace.</p>
+            </div>
+
+            <form id="registration-form" class="auth-form">
+
+                <div class="auth-form__group">
+                    <label for="register-name">Ваше имя</label>
+                    <input
+                        type="text"
+                        id="register-name"
+                        name="name"
+                        placeholder="Введите ваше имя"
+                        required>
+                </div>
+
+                <div class="auth-form__group">
+                    <label for="register-email">Электронная почта</label>
+                    <input
+                        type="email"
+                        id="register-email"
+                        name="email"
+                        placeholder="example@mail.com"
+                        required>
+                </div>
+
+                <div class="auth-form__group">
+                    <label for="register-phone">Номер телефона</label>
+                    <input
+                        type="tel"
+                        id="register-phone"
+                        name="phone"
+                        value="+7"
+                        placeholder="+79991234567"
+                        maxlength="12"
+                        pattern="\+7[0-9]{10}"
+                        inputmode="numeric"
+                        required>
+                    <small>Формат: +7 и 10 цифр</small>
+                </div>
+
+                <div class="auth-form__group">
+                    <label for="register-password">Пароль</label>
+                    <input
+                        type="password"
+                        id="register-password"
+                        name="password"
+                        placeholder="Минимум 8 символов"
+                        minlength="8"
+                        required>
+                </div>
+
+                <div class="auth-form__group">
+                    <label for="register-confirm-password">Подтвердите пароль</label>
+                    <input
+                        type="password"
+                        id="register-confirm-password"
+                        name="confirmPassword"
+                        placeholder="Повторите пароль"
+                        minlength="8"
+                        required>
+                </div>
+
+              <label class="auth-form__consent">
+    <input type="checkbox" name="consent" required>
+    <span>
+        Я согласен(на) с
+        <a href="privacy.html" target="_blank" rel="noopener noreferrer">
+            политикой конфиденциальности
+        </a>
+        и даю согласие на обработку моих персональных данных.
+    </span>
+</label>
+
+                <button type="submit" class="button button--primary">
+                    Зарегистрироваться
+                </button>
+
+                <p class="auth-form__status" id="registration-status"
+                   aria-live="polite"></p>
+            </form>
+
+            <div class="auth-card__footer">
+                <p>Уже есть аккаунт?</p>
+                <a href="login.html">Войти</a>
+            </div>
+        </div>
+
+        <div class="auth-page__aside">
+            <span class="section-label">EDUSPACE</span>
+            <h2>Инвестируйте в свои знания</h2>
+            <p>
+                Выбирайте интересные направления, учитесь у преподавателей
+                и двигайтесь к своим профессиональным целям.
+            </p>
+            <a href="courses.html" class="button button--secondary">
+                Изучить курсы
+            </a>
+        </div>
+
+    </div>
+</main>
+
+<footer class="footer">
+    <div class="container footer__content">
+        <div class="footer__brand">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">E</span>
+                <span>EduSpace</span>
+            </a>
+            <p>Открываем новые возможности через образование.</p>
+        </div>
+
+        <div class="footer__links">
+            <a href="index.html">Главная</a>
+            <a href="courses.html">Курсы</a>
+            <a href="about.html">О школе</a>
+            <a href="contacts.html">Контакты</a>
+            <a href="privacy.html">Политика конфиденциальности</a>
+            <a href="login.html">Войти</a>
+        </div>
+    </div>
+
+    <div class="container footer__bottom">
+        <p>© 2026 EduSpace. Все права защищены.</p>
+    </div>
+</footer>
+
+<script src="js/burger.js"></script>
+<script src="js/forms.js"></script>
+
+</body>
+</html>

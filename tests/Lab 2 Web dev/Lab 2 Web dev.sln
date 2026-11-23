@@ -1,0 +1,39 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Charity Foundation", "Charity Foundation", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+	ProjectSection(SolutionItems) = preProject
+		index.html = index.html
+		programs.html = programs.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "css", "css", "{B4F529BE-6523-44A5-8360-59F2A33D46B2}"
+	ProjectSection(SolutionItems) = preProject
+		base.css = base.css
+		components.css = components.css
+		pages.css = pages.css
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "js", "js", "{55B743C9-834E-4054-9D1A-A745E42C49A3}"
+	ProjectSection(SolutionItems) = preProject
+		burger.js = burger.js
+		forms.js = forms.js
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "img", "img", "{FC465E78-DBB1-4AAF-89E6-8CA73300E746}"
+EndProject
+Global
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{B4F529BE-6523-44A5-8360-59F2A33D46B2} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{55B743C9-834E-4054-9D1A-A745E42C49A3} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{FC465E78-DBB1-4AAF-89E6-8CA73300E746} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {BE49539D-BDAA-43A2-9E58-17F69BC4EF28}
+	EndGlobalSection
+EndGlobal

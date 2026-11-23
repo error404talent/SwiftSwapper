@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="EduSpace — онлайн-школа современных профессий. Учитесь у практикующих специалистов и развивайте свои навыки.">
+    <title>EduSpace — Онлайн-школа</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__container">
+
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">E</span>
+                <span>EduSpace</span>
+            </a>
+
+            <nav class="nav" id="main-navigation">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link nav__link--active">Главная</a></li>
+                    <li><a href="courses.html" class="nav__link">Курсы</a></li>
+                    <li><a href="about.html" class="nav__link">О школе</a></li>
+                    <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+           <div class="header__actions">
+    <a href="login.html" class="button button--outline">
+        Войти
+    </a>
+
+    <a href="register.html" class="button button--outline">
+        Регистрация
+    </a>
+
+    <a href="contacts.html" class="button button--primary">
+        Записаться
+    </a>
+</div>
+
+            <button class="burger"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="main-navigation">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Hero Slider -->
+        <section class="school-hero">
+
+            <div class="container">
+
+                <div class="school-slider">
+
+                    <!-- Slide 1 -->
+                    <article class="school-slide school-slide--active" data-slide="0">
+                        <div class="school-slide__content">
+                            <span class="section-label">ОНЛАЙН-ОБРАЗОВАНИЕ</span>
+
+                            <h1>
+                                Откройте новые возможности вместе с EduSpace
+                            </h1>
+
+                            <p>
+                                Получайте востребованные знания, развивайте
+                                профессиональные навыки и стройте карьеру
+                                своей мечты.
+                            </p>
+
+                            <a href="courses.html" class="button button--primary">
+                                Смотреть курсы
+                            </a>
+                        </div>
+
+                        <div class="school-slide__image">
+                            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=1000&q=85"
+                                 alt="Студенты учатся вместе">
+                        </div>
+                    </article>
+
+                    <!-- Slide 2 -->
+                    <article class="school-slide" data-slide="1">
+                        <div class="school-slide__content">
+                            <span class="section-label">УЧИТЕСЬ У ЭКСПЕРТОВ</span>
+
+                            <h2>
+                                Знания от практикующих специалистов
+                            </h2>
+
+                            <p>
+                                Наши преподаватели делятся реальным опытом,
+                                помогают освоить профессию и применить
+                                полученные знания на практике.
+                            </p>
+
+                            <a href="about.html" class="button button--primary">
+                                Познакомиться со школой
+                            </a>
+                        </div>
+
+                        <div class="school-slide__image">
+                            <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85"
+                                 alt="Команда специалистов работает вместе">
+                        </div>
+                    </article>
+
+                    <!-- Slide 3 -->
+                    <article class="school-slide" data-slide="2">
+                        <div class="school-slide__content">
+                            <span class="section-label">ТВОЁ БУДУЩЕЕ НАЧИНАЕТСЯ ЗДЕСЬ</span>
+
+                            <h2>
+                                Учитесь в удобном для вас темпе
+                            </h2>
+
+                            <p>
+                                Совмещайте обучение с работой и личной жизнью.
+                                Изучайте материалы онлайн и двигайтесь
+                                к своим целям.
+                            </p>
+
+                            <a href="contacts.html" class="button button--primary">
+                                Начать обучение
+                            </a>
+                        </div>
+
+                        <div class="school-slide__image">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1000&q=85"
+                                 alt="Студент занимается онлайн">
+                        </div>
+                    </article>
+
+                    <!-- Slider Controls -->
+                    <div class="school-slider__controls">
+                        <button class="school-slider__arrow"
+                                type="button"
+                                id="previous-slide"
+                                aria-label="Предыдущий слайд">
+                            &#8592;
+                        </button>
+
+                        <div class="school-slider__dots">
+                            <button class="school-slider__dot school-slider__dot--active"
+                                    type="button"
+                                    data-go-to="0"
+                                    aria-label="Слайд 1"></button>
+
+                            <button class="school-slider__dot"
+                                    type="button"
+                                    data-go-to="1"
+                                    aria-label="Слайд 2"></button>
+
+                            <button class="school-slider__dot"
+                                    type="button"
+                                    data-go-to="2"
+                                    aria-label="Слайд 3"></button>
+                        </div>
+
+                        <button class="school-slider__arrow"
+                                type="button"
+                                id="next-slide"
+                                aria-label="Следующий слайд">
+                            &#8594;
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Advantages -->
+        <section class="school-benefits section">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">ПОЧЕМУ EDUSPACE?</span>
+                    <h2 class="section__title">
+                        Обучение, которое открывает двери
+                    </h2>
+                    <p class="section__description">
+                        Всё необходимое для профессионального и личного развития.
+                    </p>
+                </div>
+
+                <div class="school-benefits__grid">
+
+                    <article class="card school-benefit">
+                        <div class="school-benefit__icon">01</div>
+                        <h3>Опытные преподаватели</h3>
+                        <p>
+                            Учитесь у специалистов, которые ежедневно работают
+                            в своих профессиональных областях.
+                        </p>
+                    </article>
+
+                    <article class="card school-benefit">
+                        <div class="school-benefit__icon">02</div>
+                        <h3>Практические задания</h3>
+                        <p>
+                            Закрепляйте теорию на реальных задачах и создавайте
+                            собственные проекты.
+                        </p>
+                    </article>
+
+                    <article class="card school-benefit">
+                        <div class="school-benefit__icon">03</div>
+                        <h3>Гибкий график</h3>
+                        <p>
+                            Получайте образование онлайн и самостоятельно
+                            планируйте время обучения.
+                        </p>
+                    </article>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Popular Courses -->
+        <section class="school-courses section">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">НАШИ НАПРАВЛЕНИЯ</span>
+                    <h2 class="section__title">Популярные курсы</h2>
+                    <p class="section__description">
+                        Выберите направление, которое поможет вам достичь новых целей.
+                    </p>
+                </div>
+
+                <div class="school-courses__grid">
+
+                    <article class="card school-course">
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=700&q=85"
+                             alt="Программирование"
+                             class="school-course__image">
+
+                        <div class="school-course__body">
+                            <span class="school-course__category">IT И ТЕХНОЛОГИИ</span>
+                            <h3>Веб-разработка</h3>
+                            <p>
+                                Изучите основы HTML, CSS и JavaScript и создайте
+                                свои первые веб-сайты.
+                            </p>
+                            <a href="courses.html" class="text-link">
+                                Подробнее →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card school-course">
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=700&q=85"
+                             alt="Графический дизайн"
+                             class="school-course__image">
+
+                        <div class="school-course__body">
+                            <span class="school-course__category">ДИЗАЙН</span>
+                            <h3>Графический дизайн</h3>
+                            <p>
+                                Освойте визуальную коммуникацию, композицию
+                                и современные инструменты дизайна.
+                            </p>
+                            <a href="courses.html" class="text-link">
+                                Подробнее →
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="card school-course">
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=700&q=85"
+                             alt="Цифровой маркетинг"
+                             class="school-course__image">
+
+                        <div class="school-course__body">
+                            <span class="school-course__category">БИЗНЕС</span>
+                            <h3>Цифровой маркетинг</h3>
+                            <p>
+                                Научитесь продвигать продукты, анализировать
+                                аудиторию и создавать маркетинговые стратегии.
+                            </p>
+                            <a href="courses.html" class="text-link">
+                                Подробнее →
+                            </a>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="school-courses__action">
+                    <a href="courses.html" class="button button--secondary">
+                        Все курсы
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Statistics -->
+        <section class="school-stats section">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">НАШИ РЕЗУЛЬТАТЫ</span>
+                    <h2 class="section__title">
+                        Вместе мы достигаем большего
+                    </h2>
+                </div>
+
+                <div class="school-stats__grid">
+
+                    <div class="school-stat">
+                        <strong>5 000+</strong>
+                        <span>Студентов</span>
+                    </div>
+
+                    <div class="school-stat">
+                        <strong>30+</strong>
+                        <span>Образовательных программ</span>
+                    </div>
+
+                    <div class="school-stat">
+                        <strong>25+</strong>
+                        <span>Преподавателей</span>
+                    </div>
+
+                    <div class="school-stat">
+                        <strong>95%</strong>
+                        <span>Положительных отзывов</span>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Call to Action -->
+        <section class="school-cta section">
+            <div class="container">
+
+                <div class="school-cta__content">
+                    <span class="section-label">СДЕЛАЙТЕ ПЕРВЫЙ ШАГ</span>
+
+                    <h2>
+                        Ваше будущее начинается с одного решения
+                    </h2>
+
+                    <p>
+                        Выберите курс и начните развивать навыки уже сегодня.
+                    </p>
+
+                    <a href="courses.html" class="button button--primary">
+                        Выбрать курс
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__content">
+
+                <div class="footer__brand">
+                    <a href="index.html" class="header__logo">
+                        <span class="header__logo-icon">E</span>
+                        <span>EduSpace</span>
+                    </a>
+
+                    <p>
+                        Современное онлайн-образование для тех,
+                        кто стремится к большему.
+                    </p>
+                </div>
+
+              <div class="footer__links">
+    <a href="index.html">Главная</a>
+    <a href="courses.html">Курсы</a>
+    <a href="about.html">О школе</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="login.html">Войти</a>
+    <a href="register.html">Регистрация</a>
+</div>
+
+                <div class="footer__links">
+                    <h3>Связаться с нами</h3>
+                    <a href="mailto:info@eduspace.example">info@eduspace.example</a>
+                    <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <p>© 2026 EduSpace. Все права защищены.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/burger.js"></script>
+    <script src="js/forms.js"></script>
+    <script src="js/slider.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36623.8 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "EduSpace.API", "EduSpace.API.csproj", "{EC04A13C-5242-4FA1-8919-B2F32A1E2E66}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{EC04A13C-5242-4FA1-8919-B2F32A1E2E66}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EC04A13C-5242-4FA1-8919-B2F32A1E2E66}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EC04A13C-5242-4FA1-8919-B2F32A1E2E66}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EC04A13C-5242-4FA1-8919-B2F32A1E2E66}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {56BA87EF-971A-4E15-858D-C113BC292757}
+	EndGlobalSection
+EndGlobal

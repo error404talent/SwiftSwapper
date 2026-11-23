@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Каталог образовательных курсов EduSpace. Изучайте программирование, дизайн, маркетинг и бизнес онлайн.">
+    <title>Курсы — EduSpace</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__container">
+
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">E</span>
+                <span>EduSpace</span>
+            </a>
+
+            <nav class="nav" id="main-navigation">
+                <ul class="nav__list">
+                    <li><a href="index.html" class="nav__link">Главная</a></li>
+                    <li><a href="courses.html" class="nav__link nav__link--active">Курсы</a></li>
+                    <li><a href="about.html" class="nav__link">О школе</a></li>
+                    <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                </ul>
+            </nav>
+
+           <div class="header__actions">
+    <a href="login.html" class="button button--outline">
+        Войти
+    </a>
+
+    <a href="register.html" class="button button--outline">
+        Регистрация
+    </a>
+
+    <a href="contacts.html" class="button button--primary">
+        Записаться
+    </a>
+</div>
+
+            <button class="burger"
+                    type="button"
+                    aria-label="Открыть меню"
+                    aria-expanded="false"
+                    aria-controls="main-navigation">
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+                <span class="burger__line"></span>
+            </button>
+
+        </div>
+    </header>
+
+    <main>
+
+        <!-- Courses Hero -->
+        <section class="courses-hero">
+            <div class="container">
+
+                <div class="courses-hero__content">
+                    <span class="section-label">ОБУЧАЙТЕСЬ И РАЗВИВАЙТЕСЬ</span>
+
+                    <h1>Найдите курс, который изменит ваше будущее</h1>
+
+                    <p>
+                        Откройте для себя новые направления, приобретайте
+                        востребованные навыки и развивайтесь вместе с EduSpace.
+                    </p>
+
+                    <a href="#course-catalog" class="button button--primary">
+                        Смотреть каталог
+                    </a>
+                </div>
+
+                <div class="courses-hero__image">
+                    <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1200&q=85"
+                         alt="Студент занимается онлайн-обучением">
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Course Categories -->
+        <section class="course-categories section">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">НАПРАВЛЕНИЯ</span>
+                    <h2 class="section__title">Выберите свою область</h2>
+                    <p class="section__description">
+                        Изучайте то, что действительно интересно и полезно для вашей карьеры.
+                    </p>
+                </div>
+
+                <div class="course-categories__grid">
+
+                    <a href="#web-development" class="course-category">
+                        <span class="course-category__number">01</span>
+                        <span>Программирование</span>
+                    </a>
+
+                    <a href="#graphic-design" class="course-category">
+                        <span class="course-category__number">02</span>
+                        <span>Дизайн</span>
+                    </a>
+
+                    <a href="#digital-marketing" class="course-category">
+                        <span class="course-category__number">03</span>
+                        <span>Маркетинг</span>
+                    </a>
+
+                    <a href="#business" class="course-category">
+                        <span class="course-category__number">04</span>
+                        <span>Бизнес</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Course Catalogue -->
+        <section class="course-catalog section" id="course-catalog">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">КАТАЛОГ ОБУЧЕНИЯ</span>
+                    <h2 class="section__title">Наши курсы</h2>
+                    <p class="section__description">
+                        Практические программы для начинающих и тех,
+                        кто хочет повысить свою квалификацию.
+                    </p>
+                </div>
+
+                <div class="course-catalog__grid">
+
+                    <!-- Course 1 -->
+                    <article class="card catalog-course" id="web-development">
+
+                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85"
+                             alt="Веб-разработка"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">ПРОГРАММИРОВАНИЕ</span>
+
+                            <h3>Веб-разработка с нуля</h3>
+
+                            <p>
+                                Освойте HTML, CSS и JavaScript и научитесь
+                                создавать современные веб-сайты.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Начальный уровень</span>
+                                <span>12 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>12 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Course 2 -->
+                    <article class="card catalog-course">
+
+                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85"
+                             alt="Python программирование"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">ПРОГРАММИРОВАНИЕ</span>
+
+                            <h3>Программирование на Python</h3>
+
+                            <p>
+                                Изучите основы Python, алгоритмы и создание
+                                собственных программ.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Начальный уровень</span>
+                                <span>10 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>10 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Course 3 -->
+                    <article class="card catalog-course" id="graphic-design">
+
+                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=85"
+                             alt="Графический дизайн"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">ДИЗАЙН</span>
+
+                            <h3>Графический дизайн</h3>
+
+                            <p>
+                                Освойте композицию, типографику, цвет
+                                и инструменты визуального дизайна.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Начальный уровень</span>
+                                <span>8 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>9 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Course 4 -->
+                    <article class="card catalog-course" id="digital-marketing">
+
+                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85"
+                             alt="Цифровой маркетинг"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">МАРКЕТИНГ</span>
+
+                            <h3>Цифровой маркетинг</h3>
+
+                            <p>
+                                Научитесь работать с социальными сетями,
+                                рекламой и аналитикой.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Средний уровень</span>
+                                <span>10 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>11 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Course 5 -->
+                    <article class="card catalog-course" id="business">
+
+                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85"
+                             alt="Управление проектами"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">БИЗНЕС</span>
+
+                            <h3>Управление проектами</h3>
+
+                            <p>
+                                Изучите планирование, командную работу
+                                и управление проектами.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Средний уровень</span>
+                                <span>8 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>13 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                    <!-- Course 6 -->
+                    <article class="card catalog-course">
+
+                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=85"
+                             alt="Предпринимательство"
+                             class="catalog-course__image">
+
+                        <div class="catalog-course__body">
+
+                            <span class="catalog-course__category">БИЗНЕС</span>
+
+                            <h3>Основы предпринимательства</h3>
+
+                            <p>
+                                Узнайте, как разработать бизнес-идею,
+                                изучить рынок и запустить свой проект.
+                            </p>
+
+                            <div class="catalog-course__details">
+                                <span>Начальный уровень</span>
+                                <span>6 недель</span>
+                            </div>
+
+                            <div class="catalog-course__bottom">
+                                <strong>8 000 ₽</strong>
+                                <a href="contacts.html" class="button button--primary">
+                                    Записаться
+                                </a>
+                            </div>
+
+                        </div>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Learning Process -->
+        <section class="learning-process section">
+            <div class="container">
+
+                <div class="section__header">
+                    <span class="section-label">КАК ЭТО РАБОТАЕТ</span>
+                    <h2 class="section__title">Начать учиться просто</h2>
+                </div>
+
+                <div class="learning-process__grid">
+
+                    <article class="learning-step">
+                        <span>01</span>
+                        <h3>Выберите курс</h3>
+                        <p>Найдите программу, которая соответствует вашим целям.</p>
+                    </article>
+
+                    <article class="learning-step">
+                        <span>02</span>
+                        <h3>Запишитесь</h3>
+                        <p>Оставьте заявку, и наш менеджер свяжется с вами.</p>
+                    </article>
+
+                    <article class="learning-step">
+                        <span>03</span>
+                        <h3>Начните обучение</h3>
+                        <p>Получайте знания, выполняйте задания и развивайтесь.</p>
+                    </article>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="school-cta section">
+            <div class="container">
+
+                <div class="school-cta__content">
+                    <span class="section-label">ВАШ СЛЕДУЮЩИЙ ШАГ</span>
+
+                    <h2>Готовы начать новый этап?</h2>
+
+                    <p>
+                        Свяжитесь с нами, чтобы подобрать подходящую программу обучения.
+                    </p>
+
+                    <a href="contacts.html" class="button button--primary">
+                        Связаться с нами
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="footer__content">
+
+                <div class="footer__brand">
+                    <a href="index.html" class="header__logo">
+                        <span class="header__logo-icon">E</span>
+                        <span>EduSpace</span>
+                    </a>
+
+                    <p>
+                        Современное онлайн-образование для тех,
+                        кто стремится к большему.
+                    </p>
+                </div>
+
+            <div class="footer__links">
+    <a href="index.html">Главная</a>
+    <a href="courses.html">Курсы</a>
+    <a href="about.html">О школе</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="login.html">Войти</a>
+    <a href="register.html">Регистрация</a>
+</div>
+
+                <div class="footer__links">
+                    <h3>Контакты</h3>
+                    <a href="mailto:info@eduspace.example">info@eduspace.example</a>
+                    <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+                </div>
+
+            </div>
+
+            <div class="footer__bottom">
+                <p>© 2026 EduSpace. Все права защищены.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="js/burger.js"></script>
+    <script src="js/forms.js"></script>
+
+</body>
+</html>

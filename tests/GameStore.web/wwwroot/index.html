@@ -1,0 +1,58 @@
+﻿
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameStore - Register</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <h1>GameStore</h1>
+    <h2>Create an Account</h2>
+
+    <form id="registerForm">
+
+        <div>
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name"
+                   minlength="2" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email"
+                   required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password"
+                   name="password" minlength="8" required>
+        </div>
+
+        <br>
+
+        <div>
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword"
+                   name="confirmPassword" minlength="8" required>
+        </div>
+
+        <br>
+
+        <button type="submit">Create Account</button>
+
+    </form>
+
+    <p id="message"></p>
+
+    <script src="js/register.js"></script>
+
+</body>
+</html>

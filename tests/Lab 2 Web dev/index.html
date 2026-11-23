@@ -1,0 +1,457 @@
+﻿
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Благотворительный фонд Добрые сердца. Помогаем детям, семьям и людям в трудной жизненной ситуации.">
+
+    <title>Добрые сердца — Благотворительный фонд</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="C:\Users\user\Desktop\Semester 5 OOP Project\SwiftSwapper\tests\Lab 2 Web dev\base.css">
+    <link rel="stylesheet" href="C:\Users\user\Desktop\Semester 5 OOP Project\SwiftSwapper\tests\Lab 2 Web dev\components.css">
+     <link rel="stylesheet" href="C:\Users\user\Desktop\Semester 5 OOP Project\SwiftSwapper\tests\Lab 2 Web dev\pages.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="container header__container">
+
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon" aria-hidden="true">♥</span>
+                <span>Добрые сердца</span>
+            </a>
+
+            <!-- Navigation -->
+            <nav class="nav" id="main-navigation" aria-label="Главная навигация">
+
+                <ul class="nav__list">
+
+                    <li class="nav__item">
+                        <a href="index.html" class="nav__link nav__link--active" aria-current="page">
+                            Главная
+                        </a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a href="programs.html" class="nav__link">
+                            Программы
+                        </a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a href="about.html" class="nav__link">
+                            О фонде
+                        </a>
+                    </li>
+
+                    <li class="nav__item">
+                        <a href="help.html" class="nav__link">
+                            Помочь
+                        </a>
+                    </li>
+
+                </ul>
+
+            </nav>
+
+            <!-- Header Actions -->
+            <div class="header__actions">
+
+                <a href="help.html" class="button button--primary">
+                    Помочь фонду
+                </a>
+
+                <button class="burger"
+                        type="button"
+                        aria-label="Открыть меню"
+                        aria-expanded="false"
+                        aria-controls="main-navigation">
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                    <span class="burger__line"></span>
+                </button>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- MAIN -->
+    <main class="main">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="container hero__container">
+
+                <div class="hero__content">
+
+                    <span class="hero__label">
+                        Вместе мы можем больше
+                    </span>
+
+                    <h1 class="hero__title">
+                        Добро начинается
+                        <span>с каждого из нас</span>
+                    </h1>
+
+                    <p class="hero__description">
+                        Мы объединяем людей, чтобы помогать тем,
+                        кто нуждается в поддержке. Каждый добрый поступок
+                        делает мир немного лучше.
+                    </p>
+
+                    <div class="hero__actions">
+
+                        <a href="help.html" class="button button--primary">
+                            Помочь сейчас
+                        </a>
+
+                        <a href="about.html" class="button button--secondary">
+                            Узнать о фонде
+                        </a>
+
+                    </div>
+
+                </div>
+
+                <div class="hero__image-wrapper">
+
+                    <img class="hero__image"
+                         src="https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=1000"
+                         alt="Волонтеры помогают детям во время благотворительной акции">
+
+                    <div class="hero__image-caption">
+                        <strong>Каждый вклад важен</strong>
+                        <span>Помогаем вместе с 2020 года</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- STATISTICS SECTION -->
+        <section class="statistics section">
+
+            <div class="container">
+
+                <div class="section__header">
+
+                    <span class="section__eyebrow">
+                        Наши результаты
+                    </span>
+
+                    <h2 class="section__title">
+                        Маленькие действия —
+                        большие перемены
+                    </h2>
+
+                    <p class="section__description">
+                        За каждым числом стоит реальная история человека,
+                        которому мы смогли помочь.
+                    </p>
+
+                </div>
+
+                <div class="statistics__grid">
+
+                    <article class="statistics__item">
+                        <strong class="statistics__number">1 500+</strong>
+                        <span class="statistics__label">Получили помощь</span>
+                    </article>
+
+                    <article class="statistics__item">
+                        <strong class="statistics__number">320+</strong>
+                        <span class="statistics__label">Активных волонтеров</span>
+                    </article>
+
+                    <article class="statistics__item">
+                        <strong class="statistics__number">45</strong>
+                        <span class="statistics__label">Реализованных проектов</span>
+                    </article>
+
+                    <article class="statistics__item">
+                        <strong class="statistics__number">5 лет</strong>
+                        <span class="statistics__label">Работы фонда</span>
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROGRAMS SECTION -->
+        <section class="programs-preview section">
+
+            <div class="container">
+
+                <div class="section__top">
+
+                    <div class="section__header">
+
+                        <span class="section__eyebrow">
+                            Наши направления
+                        </span>
+
+                        <h2 class="section__title">
+                            Кому мы помогаем
+                        </h2>
+
+                        <p class="section__description">
+                            Мы поддерживаем людей в сложных жизненных
+                            обстоятельствах и создаем возможности для
+                            лучшего будущего.
+                        </p>
+
+                    </div>
+
+                    <a href="programs.html" class="button button--secondary">
+                        Все программы →
+                    </a>
+
+                </div>
+
+
+                <div class="programs-preview__grid">
+
+                    <article class="card program-card">
+
+                        <img src="https://images.unsplash.com/photo-1509099836639-18ba1795216d?w=800"
+                             alt="Дети участвуют в образовательном мероприятии"
+                             class="card__image">
+
+                        <div class="card__content">
+
+                            <span class="program-card__category">
+                                Дети
+                            </span>
+
+                            <h3 class="card__title">
+                                Детство без границ
+                            </h3>
+
+                            <p class="card__description">
+                                Поддержка детей из малообеспеченных
+                                семей, образование и развитие.
+                            </p>
+
+                            <a href="programs.html" class="program-card__link">
+                                Подробнее →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="card program-card">
+
+                        <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?w=800"
+                             alt="Волонтеры участвуют в благотворительной помощи"
+                             class="card__image">
+
+                        <div class="card__content">
+
+                            <span class="program-card__category">
+                                Семьи
+                            </span>
+
+                            <h3 class="card__title">
+                                Поддержка рядом
+                            </h3>
+
+                            <p class="card__description">
+                                Помощь семьям, оказавшимся
+                                в трудной жизненной ситуации.
+                            </p>
+
+                            <a href="programs.html" class="program-card__link">
+                                Подробнее →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+
+                    <article class="card program-card">
+
+                        <img src="https://images.unsplash.com/photo-1478131143081-80f7f84ca84d?w=800"
+                             alt="Люди помогают организовать благотворительную инициативу"
+                             class="card__image">
+
+                        <div class="card__content">
+
+                            <span class="program-card__category">
+                                Общество
+                            </span>
+
+                            <h3 class="card__title">
+                                Сила добрых дел
+                            </h3>
+
+                            <p class="card__description">
+                                Организация волонтерских мероприятий
+                                и развитие взаимопомощи.
+                            </p>
+
+                            <a href="programs.html" class="program-card__link">
+                                Подробнее →
+                            </a>
+
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CALL TO ACTION -->
+        <section class="donation-cta">
+
+            <div class="container donation-cta__container">
+
+                <div class="donation-cta__content">
+
+                    <span class="section__eyebrow">
+                        Присоединяйтесь к нам
+                    </span>
+
+                    <h2 class="donation-cta__title">
+                        Ваше добро может изменить чью-то жизнь
+                    </h2>
+
+                    <p class="donation-cta__description">
+                        Необязательно делать много.
+                        Иногда даже небольшая помощь становится
+                        началом больших перемен.
+                    </p>
+
+                    <a href="help.html" class="button button--primary">
+                        Сделать пожертвование
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="container">
+
+            <div class="footer__container">
+
+                <div class="footer__brand-section">
+
+                    <a href="index.html" class="header__logo footer__brand">
+                        <span aria-hidden="true">♥</span>
+                        Добрые сердца
+                    </a>
+
+                    <p class="footer__description">
+                        Объединяем людей ради добрых дел
+                        и помогаем создавать лучшее будущее.
+                    </p>
+
+                </div>
+
+
+                <div class="footer__column">
+
+                    <h3 class="footer__title">
+                        Навигация
+                    </h3>
+
+                    <ul class="footer__list">
+
+                        <li><a href="index.html" class="footer__link">Главная</a></li>
+
+                        <li><a href="programs.html" class="footer__link">Программы</a></li>
+
+                        <li><a href="about.html" class="footer__link">О фонде</a></li>
+
+                        <li><a href="help.html" class="footer__link">Помочь</a></li>
+
+                    </ul>
+
+                </div>
+
+
+                <div class="footer__column">
+
+                    <h3 class="footer__title">
+                        Контакты
+                    </h3>
+
+                    <ul class="footer__list">
+
+                        <li>
+                            <a href="mailto:info@dobryeserdtsa.ru" class="footer__link">
+                                info@dobryeserdtsa.ru
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="tel:+79990000000" class="footer__link">
+                                +7 (999) 000-00-00
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer__bottom">
+
+                <p>
+                    © 2026 Благотворительный фонд «Добрые сердца».
+                    Учебный проект.
+                </p>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/burger.js" defer></script>
+    <script src="js/forms.js" defer></script>
+
+</body>
+
+</html>
