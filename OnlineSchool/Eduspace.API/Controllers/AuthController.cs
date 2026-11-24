@@ -2,13 +2,12 @@
 using EduSpace.API.DTOs;
 using EduSpace.API.Models;
 using EduSpace.API.Models.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
 using System.Security.Cryptography;
-
-using Microsoft.AspNetCore.Authorization;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace EduSpace.API.Controllers
 {
@@ -142,6 +141,11 @@ namespace EduSpace.API.Controllers
                 await LogAction(profile.Id, "Login", "/login");
             }
 
+            if (profile != null)
+            {
+                await CreateSession(profile.Id);
+            }
+
             return Ok(new
             {
                 message = "Login successful."
@@ -151,12 +155,63 @@ namespace EduSpace.API.Controllers
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
-            await _signInManager.SignOutAsync();
+            var identityUserId = _userManager.GetUserId(User);
 
-            return Ok(new
+            var profile = await _context.UserProfiles
+                .FirstOrDefaultAsync(u => u.IdentityUserId == identityUserId);
+
+            if (profile != null)
             {
-                message = "Logout successful."
-            });
+                var activeSessions = await _context.UserSessions
+                    .Where(s => s.UserId == profile.Id && s.ExpiresAt > DateTime.UtcNow)
+                    .ToListAsync();
+
+                foreach (var session in activeSessions)
+                {
+                    session.ExpiresAt = DateTime.UtcNow;
+                }
+
+                await LogAction(profile.Id, "Logout", "/logout");
+            }
+
+
+            {
+                await _signInManager.SignOutAsync();
+
+                return Ok(new
+                {
+                    message = "Logout successful."
+                });
+            }
+        }
+
+        [Authorize]
+        [HttpGet("sessions")]
+        public async Task<IActionResult> GetSessions()
+        {
+            var identityUserId = _userManager.GetUserId(User);
+
+            var profile = await _context.UserProfiles
+                .FirstOrDefaultAsync(u => u.IdentityUserId == identityUserId);
+
+            if (profile == null)
+                return NotFound(new { message = "Profile not found." });
+
+            var sessions = await _context.UserSessions
+                .Where(s => s.UserId == profile.Id)
+                .OrderByDescending(s => s.CreatedAt)
+                .Select(s => new
+                {
+                    s.Id,
+                    s.IpAddress,
+                    s.UserAgent,
+                    s.CreatedAt,
+                    s.ExpiresAt,
+                    IsActive = s.ExpiresAt > DateTime.UtcNow
+                })
+                .ToListAsync();
+
+            return Ok(sessions);
         }
 
         [Authorize]

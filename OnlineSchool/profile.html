@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Личный кабинет пользователя EduSpace.">
+    <title>Личный кабинет | EduSpace</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+
+<body>
+
+   <header class="header">
+    <div class="container header__container">
+        <a href="index.html" class="header__logo">
+            <span class="header__logo-icon">E</span>
+            <span>EduSpace</span>
+        </a>
+
+        <nav class="nav">
+            <ul class="nav__list">
+                <li><a href="index.html" class="nav__link">Главная</a></li>
+                <li><a href="courses.html" class="nav__link">Курсы</a></li>
+                <li><a href="about.html" class="nav__link">О школе</a></li>
+                <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+             <li>
+    <a href="cart.html" class="nav__link">
+        🛒 Корзина
+    </a>
+</li>
+            </ul>
+        </nav>
+
+        <div class="header__actions">
+            <a href="login.html" class="button button--secondary">Войти</a>
+            <a href="register.html" class="button button--primary">Регистрация</a>
+        </div>
+
+        <button class="burger" aria-label="Открыть меню">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+</header>
+
+    <main class="section">
+        <div class="container">
+
+            <h1>Личный кабинет</h1>
+
+            <section class="profile-section">
+                <h2>Мой профиль</h2>
+
+                <form id="profile-form">
+                    <div class="auth-form__group">
+                        <label for="profile-name">Имя</label>
+                        <input type="text" id="profile-name" required>
+                    </div>
+
+                    <div class="auth-form__group">
+                        <label for="profile-email">Электронная почта</label>
+                        <input type="email" id="profile-email" readonly>
+                    </div>
+
+                    <button type="submit" class="button button--primary">
+                        Сохранить изменения
+                    </button>
+
+                    <p id="profile-status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="profile-section">
+                <h2>Изменить пароль</h2>
+
+                <form id="password-form">
+                    <div class="auth-form__group">
+                        <label for="current-password">Текущий пароль</label>
+                        <input type="password" id="current-password" required>
+                    </div>
+
+                    <div class="auth-form__group">
+                        <label for="new-password">Новый пароль</label>
+                        <input type="password" id="new-password" minlength="8" required>
+                    </div>
+
+                    <button type="submit" class="button button--primary">
+                        Изменить пароль
+                    </button>
+
+                    <p id="password-status" aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section class="profile-section">
+                <h2>Мои отзывы</h2>
+                <div id="my-feedback"></div>
+            </section>
+
+            <section class="profile-section">
+                <h2>История активности</h2>
+                <div id="activity-history"></div>
+            </section>
+
+            <button type="button" id="logout-button" class="button button--secondary">
+                Выйти
+            </button>
+
+        </div>
+
+        <footer class="footer">
+    <div class="container footer__content">
+        <div class="footer__brand">
+            <a href="index.html" class="header__logo">
+                <span class="header__logo-icon">E</span>
+                <span>EduSpace</span>
+            </a>
+            <p>Открываем новые возможности через образование.</p>
+        </div>
+
+      <div class="footer__links">
+    <a href="index.html">Главная</a>
+    <a href="courses.html">Курсы</a>
+    <a href="about.html">О школе</a>
+    <a href="contacts.html">Контакты</a>
+    <a href="privacy.html">Политика конфиденциальности</a>
+    <a href="login.html">Войти</a>
+    <a href="register.html">Регистрация</a>
+</div>
+    </div>
+
+    <div class="container footer__bottom">
+        <p>© 2026 EduSpace. Все права защищены.</p>
+    </div>
+</footer>
+    </main>
+
+    <script src="js/burger.js"></script>
+    <script src="js/profile.js"></script>
+
+</body>
+</html>

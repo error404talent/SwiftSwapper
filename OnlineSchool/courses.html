@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/pages.css">
 </head>
 
+
 <body>
 
     <!-- Header -->
@@ -29,6 +30,11 @@
                     <li><a href="courses.html" class="nav__link nav__link--active">Курсы</a></li>
                     <li><a href="about.html" class="nav__link">О школе</a></li>
                     <li><a href="contacts.html" class="nav__link">Контакты</a></li>
+                    <li>
+    <a href="cart.html" class="nav__link">
+        🛒 Корзина
+    </a>
+</li>
                 </ul>
             </nav>
 
@@ -140,207 +146,13 @@
                     </p>
                 </div>
 
-                <div class="course-catalog__grid">
-
-                    <!-- Course 1 -->
-                    <article class="card catalog-course" id="web-development">
-
-                        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=85"
-                             alt="Веб-разработка"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">ПРОГРАММИРОВАНИЕ</span>
-
-                            <h3>Веб-разработка с нуля</h3>
-
-                            <p>
-                                Освойте HTML, CSS и JavaScript и научитесь
-                                создавать современные веб-сайты.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Начальный уровень</span>
-                                <span>12 недель</span>
+                <div class="course-catalog__grid" id="course-list">
+                         <p>Загрузка курсов...</p>
                             </div>
 
-                            <div class="catalog-course__bottom">
-                                <strong>12 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                    <!-- Course 2 -->
-                    <article class="card catalog-course">
-
-                        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=800&q=85"
-                             alt="Python программирование"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">ПРОГРАММИРОВАНИЕ</span>
-
-                            <h3>Программирование на Python</h3>
-
-                            <p>
-                                Изучите основы Python, алгоритмы и создание
-                                собственных программ.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Начальный уровень</span>
-                                <span>10 недель</span>
-                            </div>
-
-                            <div class="catalog-course__bottom">
-                                <strong>10 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                    <!-- Course 3 -->
-                    <article class="card catalog-course" id="graphic-design">
-
-                        <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=800&q=85"
-                             alt="Графический дизайн"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">ДИЗАЙН</span>
-
-                            <h3>Графический дизайн</h3>
-
-                            <p>
-                                Освойте композицию, типографику, цвет
-                                и инструменты визуального дизайна.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Начальный уровень</span>
-                                <span>8 недель</span>
-                            </div>
-
-                            <div class="catalog-course__bottom">
-                                <strong>9 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                    <!-- Course 4 -->
-                    <article class="card catalog-course" id="digital-marketing">
-
-                        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=85"
-                             alt="Цифровой маркетинг"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">МАРКЕТИНГ</span>
-
-                            <h3>Цифровой маркетинг</h3>
-
-                            <p>
-                                Научитесь работать с социальными сетями,
-                                рекламой и аналитикой.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Средний уровень</span>
-                                <span>10 недель</span>
-                            </div>
-
-                            <div class="catalog-course__bottom">
-                                <strong>11 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                    <!-- Course 5 -->
-                    <article class="card catalog-course" id="business">
-
-                        <img src="https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=800&q=85"
-                             alt="Управление проектами"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">БИЗНЕС</span>
-
-                            <h3>Управление проектами</h3>
-
-                            <p>
-                                Изучите планирование, командную работу
-                                и управление проектами.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Средний уровень</span>
-                                <span>8 недель</span>
-                            </div>
-
-                            <div class="catalog-course__bottom">
-                                <strong>13 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                    <!-- Course 6 -->
-                    <article class="card catalog-course">
-
-                        <img src="https://images.unsplash.com/photo-1556761175-b413da4baf72?auto=format&fit=crop&w=800&q=85"
-                             alt="Предпринимательство"
-                             class="catalog-course__image">
-
-                        <div class="catalog-course__body">
-
-                            <span class="catalog-course__category">БИЗНЕС</span>
-
-                            <h3>Основы предпринимательства</h3>
-
-                            <p>
-                                Узнайте, как разработать бизнес-идею,
-                                изучить рынок и запустить свой проект.
-                            </p>
-
-                            <div class="catalog-course__details">
-                                <span>Начальный уровень</span>
-                                <span>6 недель</span>
-                            </div>
-
-                            <div class="catalog-course__bottom">
-                                <strong>8 000 ₽</strong>
-                                <a href="contacts.html" class="button button--primary">
-                                    Записаться
-                                </a>
-                            </div>
-
-                        </div>
-                    </article>
-
-                </div>
+                            <p id="course-status" aria-live="polite"></p>
+                  
+                  
 
             </div>
         </section>
@@ -447,6 +259,7 @@
 
     <script src="js/burger.js"></script>
     <script src="js/forms.js"></script>
+    <script src="js/courses.js"></script>
 
 </body>
 </html>

@@ -36,29 +36,60 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Login form
-    const loginForm = document.getElementById("login-form");
+const loginForm = document.getElementById("login-form");
 
-    if (loginForm) {
-        loginForm.addEventListener("submit", function (event) {
-            event.preventDefault();
+if (loginForm) {
+    loginForm.addEventListener("submit", async function (event) {
+        event.preventDefault();
 
-            if (!loginForm.checkValidity()) {
-                loginForm.reportValidity();
+        if (!loginForm.checkValidity()) {
+            loginForm.reportValidity();
+            return;
+        }
+
+        const status = document.getElementById("login-status");
+
+        status.textContent = "Выполняется вход...";
+
+        try {
+            const response = await fetch(
+                "https://localhost:7156/api/Auth/login",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        email: document.getElementById("login-email").value,
+                        password: document.getElementById("login-password").value,
+                        rememberMe: false
+                    })
+                }
+            );
+
+            const data = await response.json();
+
+            if (!response.ok) {
+                status.textContent =
+                    data.message || "Неверная почта или пароль.";
                 return;
             }
 
-            document.getElementById("login-status").textContent =
-                "Демонстрационный вход успешно проверен. Реальная авторизация пока не подключена.";
+            status.textContent = "Вход выполнен успешно!";
 
-            loginForm.reset();
-        });
-    }
-
+            window.location.href = "index.html";
+        } catch (error) {
+            status.textContent =
+                "Не удалось подключиться к серверу. Попробуйте позже.";
+        }
+    });
+}
     // Registration form
     const registrationForm = document.getElementById("registration-form");
 
     if (registrationForm) {
-        registrationForm.addEventListener("submit", function (event) {
+        registrationForm.addEventListener("submit",async function (event) {
             event.preventDefault();
 
             if (!registrationForm.checkValidity()) {
@@ -79,9 +110,44 @@ document.addEventListener("DOMContentLoaded", function () {
             confirmPassword.setCustomValidity("");
 
             status.textContent =
-                "Демонстрационная регистрация успешно проверена. Создание аккаунта пока не подключено.";
+                "Выполняется регистрация...";
+
+         try {
+            const response = await fetch(
+                "https://localhost:7156/api/Auth/register",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    credentials: "include",
+                    body: JSON.stringify({
+                        name: document.getElementById("register-name").value,
+                        email: document.getElementById("register-email").value,
+                        password: password,
+                        confirmPassword: confirmPassword.value
+                    })
+                }
+            );
+
+
+             const data = await response.json();
+
+            if (!response.ok) {
+                status.textContent =
+                    data.message || "Не удалось зарегистрироваться.";
+                return;
+            }
+
+             status.textContent = "Регистрация успешна!";
 
             registrationForm.reset();
+
+        } catch (error) {
+            status.textContent =
+                "Не удалось подключиться к серверу.";
+        }
+        
         });
 
         const confirmPassword =
