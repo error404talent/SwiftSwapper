@@ -1,15 +1,33 @@
 const API_URL = "https://localhost:7156";
 
+let allCourses = [];
+
+
 document.addEventListener("DOMContentLoaded", function () {
     loadCourses();
+
+      document.getElementById("course-search-button")
+        .addEventListener("click", searchCourses);
+
+    document.getElementById("course-search")
+        .addEventListener("keydown", function (event) {
+            if (event.key === "Enter") {
+                searchCourses();
+            }
+        });
 });
 
-async function loadCourses() {
+async function loadCourses(query = "") {
     const container = document.getElementById("course-list");
     const status = document.getElementById("course-status");
 
     try {
-        const response = await fetch(`${API_URL}/api/Courses`);
+        const response = await fetch(
+            query
+        ? `${API_URL}/api/Search?q=${encodeURIComponent(query)}`
+        :`${API_URL}/api/Courses`
+
+        );
 
         if (!response.ok) {
             status.textContent = "Не удалось загрузить курсы.";
@@ -17,6 +35,8 @@ async function loadCourses() {
         }
 
         const courses = await response.json();
+
+        allCourses = courses;
 
         container.innerHTML = "";
 
@@ -68,6 +88,12 @@ body.append(category, title, description, price, addButton);
     } catch (error) {
         status.textContent = "Ошибка подключения к серверу.";
     }
+}
+
+async function searchCourses() {
+    const query = document.getElementById("course-search").value.trim();
+
+    await loadCourses(query);
 }
 
 async function addToCart(courseId) {
