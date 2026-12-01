@@ -1,0 +1,104 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление курсами | EduSpace</title>
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+    <main class="section">
+        <div class="container">
+
+            <h1 class="section__title">Управление курсами</h1>
+
+            <p class="section__description">
+                Добавление, редактирование и удаление курсов.
+            </p>
+
+            <div class="admin-courses">
+
+                <div class="admin-courses__header">
+                    <h2>Все курсы</h2>
+
+                    <button type="button"
+                            class="button button--primary"
+                            id="add-course-button">
+                        + Добавить курс
+                    </button>
+                </div>
+
+                <p id="admin-course-status" aria-live="polite"></p>
+
+                <div class="admin-courses__list" id="admin-course-list">
+                    <p>Загрузка курсов...</p>
+                </div>
+
+
+<div class="admin-course-form" id="admin-course-form" hidden>
+
+    <h2 id="course-form-title">Добавить курс</h2>
+
+    <form id="course-form">
+
+        <label for="course-name">Название курса</label>
+        <input type="text" id="course-name" required maxlength="200">
+
+        <label for="course-alias">Alias</label>
+        <input type="text" id="course-alias" required maxlength="220">
+
+        <label for="course-category">Категория</label>
+        <select id="course-category" required>
+            <option value="">Выберите категорию</option>
+        </select>
+
+        <label for="course-short-description">Краткое описание</label>
+        <textarea id="course-short-description" maxlength="500"></textarea>
+
+        <label for="course-description">Полное описание</label>
+        <textarea id="course-description"></textarea>
+
+        <label for="course-price">Цена (₽)</label>
+        <input type="number" id="course-price" min="0" max="1000000" step="0.01" required>
+
+        <label for="course-image">Изображение курса</label>
+        <input type="file" id="course-image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+
+        <img id="course-image-preview"
+             src=""
+             alt="Предпросмотр изображения"
+             hidden
+             style="max-width: 200px;">
+
+        <label>
+            <input type="checkbox" id="course-available" checked>
+            Курс доступен
+        </label>
+
+        <button type="submit" class="button button--primary">
+            Сохранить курс
+        </button>
+
+        <button type="button"
+                class="button button--outline"
+                id="cancel-course-button">
+            Отмена
+        </button>
+
+    </form>
+
+</div>
+
+
+            </div>
+
+        </div>
+    </main>
+        <script src="js/admincourses.js"></script>
+</body>
+</html>

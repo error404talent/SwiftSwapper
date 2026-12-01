@@ -26,6 +26,8 @@
 
   <ItemGroup>
     <Folder Include="Data\Configurations\" />
+    <Folder Include="NewFolder1\" />
+    <Folder Include="wwwroot\images\" />
   </ItemGroup>
 
 </Project>
