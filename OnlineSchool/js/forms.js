@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const contactForm = document.getElementById("contact-form");
 
     if (contactForm) {
-        contactForm.addEventListener("submit", function (event) {
+        contactForm.addEventListener("submit", async function (event) {
             event.preventDefault();
 
             if (!contactForm.checkValidity()) {
@@ -28,10 +28,49 @@ document.addEventListener("DOMContentLoaded", function () {
                 return;
             }
 
-            document.getElementById("contact-form-status").textContent =
-                "Спасибо! Ваше сообщение проверено в демонстрационном режиме.";
+               const contactStatus = document.getElementById("contact-form-status");
+
+        const formData = {
+            name: document.getElementById("contact-name").value.trim(),
+            email: document.getElementById("contact-email").value.trim(),
+            phone: document.getElementById("contact-phone").value.trim(),
+            topic: document.getElementById("contact-topic").value,
+            message: document.getElementById("contact-message").value.trim(),
+            consent: contactForm.querySelector('[name="consent"]').checked
+        };
+
+        contactStatus.textContent = "Отправка...";
+
+        try {
+            const response = await fetch(
+                "https://localhost:7156/api/CallbackRequests",
+                {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify(formData)
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(result.message || "Ошибка отправки.");
+            }
+
+            contactStatus.textContent =
+                "Спасибо! Ваша заявка успешно отправлена.";
 
             contactForm.reset();
+
+        } catch (error) {
+            console.error("Contact form error:", error);
+
+            contactStatus.textContent =
+                "Не удалось отправить заявку. Попробуйте ещё раз.";
+        }
+    
         });
     }
 

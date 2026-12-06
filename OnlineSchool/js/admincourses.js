@@ -41,12 +41,22 @@ courses.forEach(course => {
     card.className = "admin-course";
 
    card.innerHTML = `
+
+    <div class="admin-course__main">
+        <img
+            class="admin-course__image"
+            src="${course.image ? new URL(course.image, API_URL).href : 'images/course-placeholder.jpg'}"
+            alt="${course.name}"
+            onerror="this.style.display='none'"
+        >
+
     <div class="admin-course__info">
         <h3>${course.name}</h3>
         <p>${course.category}</p>
         <p>${course.price} ₽</p>
         <p>${course.available ? "Активен" : "Скрыт"}</p>
     </div>
+</div>
 
     <div class="admin-course__actions">
         <button type="button"
@@ -333,5 +343,20 @@ async function editCourse(courseId) {
         status.textContent = "Ошибка подключения к серверу.";
     }
 }
+
+document.getElementById("cancel-course-button").addEventListener("click", function () {
+    document.getElementById("course-form").reset();
+
+    document.getElementById("admin-course-form").hidden = true;
+
+    const preview = document.getElementById("course-image-preview");
+    preview.src = "";
+    preview.hidden = true;
+
+    editingCourseId = null;
+    currentCourseImage = "";
+
+    document.getElementById("admin-course-status").textContent = "";
+});
 
 

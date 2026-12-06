@@ -74,6 +74,7 @@ namespace EduSpace.API.Data
         public DbSet<CartItem> CartItems { get; set; }
 
         public DbSet<User> UserProfiles { get; set; }
+        public DbSet<CallbackRequest> CallbackRequests { get; set; }
     }
 
 
